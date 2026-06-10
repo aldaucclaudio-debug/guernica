@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- El título superior ahora es más minimalista -->
+        <header>
+            <h1>Mi Billetera</h1>
+        </header>
+
+        <!-- Navegación de pestañas para celular -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="cambiarPestaña('ingresos')">
+                <span class="icon">↑</span> Ingresos
+            </button>
+            <button class="tab-btn" onclick="cambiarPestaña('gastos')">
+                <span class="icon">↓</span> Gastos
+            </button>
+        </nav>
+
+        <main class="contenedor-columnas">
+            <!-- Sección Ingresos -->
+            <section id="pane-ingresos" class="tab-pane active">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="badge badge-ingreso">↑</div>
+                        <h2>Registrar Ingreso</h2>
+                    </div>
+                    <div class="formulario">
+                        <div class="input-group">
+                            <input type="text" id="ingreso-concepto" required placeholder=" ">
+                            <label>Concepto (Ej: Sueldo, Venta)</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="ingreso-monto" required placeholder=" ">
+                            <label>Monto ($)</label>
+                        </div>
+                        <button id="btn-ingreso" class="btn btn-ingreso">Sumar Fondos</button>
+                    </div>
+                    <ul id="lista-ingresos" class="lista"></ul>
+                </div>
+            </section>
+
+            <!-- Sección Gastos -->
+            <section id="pane-gastos" class="tab-pane">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="badge badge-gasto">↓</div>
+                        <h2>Registrar Gasto</h2>
+                    </div>
+                    <div class="formulario">
+                        <div class="input-group">
+                            <input type="text" id="gasto-concepto" required placeholder=" ">
+                            <label>Concepto (Ej: Super, Nafta)</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="gasto-monto" required placeholder=" ">
+                            <label>Monto ($)</label>
+                        </div>
+                        <button id="btn-gasto" class="btn btn-gasto">Descontar</button>
+                    </div>
+                    <ul id="lista-gastos" class="lista"></ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Balance General movido abajo de todo de forma fija -->
+        <footer class="balance-footer">
+            <span class="app-subtitle">Monto Total Disponible</span>
+            <h2 id="monto-total">$0</h2>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
