@@ -1,0 +1,2 @@
+# guernica
+gastos guernica
